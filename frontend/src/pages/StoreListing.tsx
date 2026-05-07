@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import { toast } from 'sonner';
 import { Search, Star, MapPin, ExternalLink } from 'lucide-react';
-import { useAuthStore } from '../store/authStore';
 
 interface Store {
   id: string;

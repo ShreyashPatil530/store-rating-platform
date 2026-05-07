@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import { toast } from 'sonner';
-import { Search, Filter, ArrowUpDown, UserPlus, Loader2, Mail, MapPin, Shield } from 'lucide-react';
+import { Search, ArrowUpDown, UserPlus, Loader2, Mail, MapPin, Shield, User as UserIcon } from 'lucide-react';
 
 interface User {
   id: string;
@@ -192,7 +192,7 @@ export const UserManagement: React.FC = () => {
                 <div>
                   <label className="block text-sm font-medium mb-1">Full Name</label>
                   <div className="relative">
-                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    <UserIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                     <input
                       required
                       className="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent outline-none focus:ring-2 focus:ring-primary/20"
