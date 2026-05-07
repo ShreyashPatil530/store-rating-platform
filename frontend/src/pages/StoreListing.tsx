@@ -16,7 +16,6 @@ export const StoreListing: React.FC = () => {
   const [stores, setStores] = useState<Store[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
-  const { user } = useAuthStore();
 
   const fetchStores = async () => {
     try {

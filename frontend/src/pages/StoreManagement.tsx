@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import { toast } from 'sonner';
-import { Plus, Store, User, MapPin, Mail, Loader2, Trash2 } from 'lucide-react';
+import { Plus, Store, User, MapPin, Mail, Loader2 } from 'lucide-react';
 
 interface StoreData {
   id: string;
@@ -24,7 +24,6 @@ interface Owner {
 export const StoreManagement: React.FC = () => {
   const [stores, setStores] = useState<StoreData[]>([]);
   const [owners, setOwners] = useState<Owner[]>([]);
-  const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [showModal, setShowModal] = useState(false);
 
@@ -45,8 +44,6 @@ export const StoreManagement: React.FC = () => {
       setOwners(usersRes.data.filter((u: any) => u.role === 'STORE_OWNER'));
     } catch (error) {
       toast.error('Failed to fetch data');
-    } finally {
-      setLoading(false);
     }
   };
 

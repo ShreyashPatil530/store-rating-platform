@@ -16,7 +16,7 @@ const signupSchema = z.object({
     .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
     .regex(/[!@#$%^&*(),.?":{}|<>]/, 'Password must contain at least one special character'),
   address: z.string().max(400, 'Address must be at most 400 characters'),
-  role: z.enum(['USER', 'STORE_OWNER']).default('USER'),
+  role: z.enum(['USER', 'STORE_OWNER']),
 });
 
 type SignupForm = z.infer<typeof signupSchema>;
@@ -31,6 +31,9 @@ export const SignupPage: React.FC = () => {
     formState: { errors },
   } = useForm<SignupForm>({
     resolver: zodResolver(signupSchema),
+    defaultValues: {
+      role: 'USER',
+    },
   });
 
   const onSubmit = async (data: SignupForm) => {
